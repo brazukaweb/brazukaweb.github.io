@@ -230,6 +230,10 @@ h2 small{font-family:var(--texto);font-size:13px;font-weight:500;color:var(--sua
 .chat-pe>*{max-width:760px;margin-left:auto;margin-right:auto}
 .chat-pe>.btn{display:flex}
 .chat-aviso{font-size:13.5px;line-height:1.45;color:var(--cinza);text-align:center;margin:4px auto 8px}
+.chat-aviso .i{width:14px;height:14px;vertical-align:-2px;color:var(--amarelo)}
+.pe-botoes{display:flex;gap:8px;flex-wrap:wrap}
+.pe-botoes .btn{flex:1 1 180px;justify-content:center}
+.b-anexo{display:block;margin:4px 0 0;font-size:13px;font-weight:600;color:var(--amarelo);text-decoration:underline}
 .cit-barra{display:flex;align-items:center;gap:6px;border-left:3px solid var(--amarelo);background:var(--verde);border-radius:10px;padding:4px 4px 4px 10px;margin-bottom:8px}
 .cit-barra[hidden]{display:none}
 .cit-barra div{flex:1;min-width:0}
@@ -413,6 +417,7 @@ html{color-scheme:dark;scrollbar-color:var(--verde3) transparent}
   <symbol id="i-alerta" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></symbol>
   <symbol id="i-sair" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol>
   <symbol id="i-externo" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+  <symbol id="i-baixar" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
   <symbol id="i-cadeado" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
   <symbol id="i-lupa" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
   <symbol id="i-coracao" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-9.2-9.3C1.7 7.5 3.8 4.5 7 4.5c2 0 3.3 1.1 5 3 1.7-1.9 3-3 5-3 3.2 0 5.3 3 4.2 6.2C19.5 15.4 12 20 12 20z"/></symbol>
@@ -936,8 +941,9 @@ html{color-scheme:dark;scrollbar-color:var(--verde3) transparent}
       if (C.em) { h += cartaoEmail(x, i); return; }
       var cit = x.resp ? '<span class="cit"><b>' + (x.resp.eu ? 'Você' : esc(C.m.nome)) + '</b>' + esc(x.resp.texto) + '</span>' : '';
       h += '<div class="b-linha' + (x.eu ? ' eu' : '') + (C.resp && C.resp.id === x.id ? ' marcada' : '') + '" data-i="' + i + '">' +
-        '<div class="bolha2' + (x.enviando ? ' enviando' : '') + '">' + cit + esc(x.texto) + (x.erro ? '<span class="b-erro">Não enviado: ' + esc(x.erro) + '</span>' : '') + '<time>' + (x.enviando ? (C.em ? 'na fila · sai em até 1 min' : 'enviando…') : hm(x.quando)) + '</time></div>' +
-        (C.ig && !x.enviando ? '<button type="button" class="b-resp" data-i="' + i + '" aria-label="Responder esta mensagem">' + ic('i-responder') + '</button>' : '') + '</div>';
+        '<div class="bolha2' + (x.enviando ? ' enviando' : '') + '">' + cit + esc(x.texto) + (x.erro ? '<span class="b-erro">Não enviado: ' + esc(x.erro) + '</span>' : '') +
+        (x.anexo && /^https:\/\//.test(x.anexo) ? '<a class="b-anexo" href="' + esc(x.anexo) + '" target="_blank" rel="noopener noreferrer">abrir anexo</a>' : '') + '<time>' + (x.enviando ? (C.em ? 'na fila · sai em até 1 min' : 'enviando…') : hm(x.quando)) + '</time></div>' +
+        '</div>';
     });
     h += '</div>';
     caixa.innerHTML = h;
@@ -1003,9 +1009,15 @@ html{color-scheme:dark;scrollbar-color:var(--verde3) transparent}
       pe.innerHTML = '<p class="chat-aviso">Esse e-mail veio de um endereço automático (<b>' + esc(C.m.contato) + '</b>), que não recebe respostas.</p>';
       return;
     }
+    if (C.ig) {
+      pe.innerHTML = '<p class="chat-aviso">' + ic('i-cadeado') + ' <b>Arquivo do Instagram:</b> ' + (r.total || C.msgs.length) + ' mensagens salvas para sempre' + (r.desde ? ' (desde ' + esc(new Date(r.desde).toLocaleDateString('pt-BR')) + ')' : '') + '. As novas entram sozinhas a cada 5 minutos. Para responder, use o app do Instagram.</p>' +
+        '<div class="pe-botoes"><a class="btn btn-amarelo" href="' + esc(C.m.link) + '" target="_blank" rel="noopener">' + ic('i-instagram') + 'Responder no Instagram</a>' +
+        '<button type="button" class="btn btn-linha" id="baixar-conv">' + ic('i-baixar') + 'Baixar conversa</button></div>';
+      $('#baixar-conv').addEventListener('click', baixarConversa);
+      return;
+    }
     if (!C.pode) {
-      pe.innerHTML = '<p class="chat-aviso">O Instagram só deixa responder por aqui até <b>24 horas</b> depois da última mensagem da pessoa. Essa conversa passou do prazo; quando ela mandar mensagem de novo, a caixa de escrever volta.</p>' +
-        '<a class="btn btn-linha btn-cheio" href="' + esc(C.m.link) + '" target="_blank" rel="noopener">' + ic('i-instagram') + 'Responder no Instagram</a>';
+      pe.innerHTML = '';
       return;
     }
     pe.innerHTML = '<div class="cit-barra" id="cit-barra" hidden><div><b id="cit-quem"></b><span id="cit-txt"></span></div><button type="button" class="icone-btn" id="cit-x" aria-label="Cancelar resposta à mensagem">' + ic('i-x') + '</button></div>' +
@@ -1020,8 +1032,29 @@ html{color-scheme:dark;scrollbar-color:var(--verde3) transparent}
     $('#chat-form').addEventListener('submit', function (e) { e.preventDefault(); enviarChat(); });
     $('#cit-x').addEventListener('click', function () { marcarResp(null); txt.focus(); });
   }
+  /* Baixa a conversa inteira do arquivo num arquivo de texto (comprovante) */
+  function baixarConversa() {
+    var m = C.m, bt = $('#baixar-conv');
+    bt.disabled = true;
+    api('igConversa', { id: m.id, tudo: true }).then(function (r) {
+      var nome = r.nome || m.nome, linhas = [
+        'Conversa no Instagram: ' + nome + ' e @brazuka.web',
+        'Arquivo do painel da Brazuka Web. Baixado em ' + new Date().toLocaleString('pt-BR') + '.',
+        'Total: ' + (r.mensagens || []).length + ' mensagens. Horários de Brasília.', ''
+      ];
+      (r.mensagens || []).forEach(function (x) {
+        linhas.push('[' + new Date(x.quando).toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' }) + '] ' + (x.eu ? '@brazuka.web' : nome) + ': ' + x.texto + (x.anexo ? ' (anexo: ' + x.anexo + ')' : ''));
+      });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([linhas.join('\r\n')], { type: 'text/plain;charset=utf-8' }));
+      a.download = 'instagram-' + String(nome).replace(/[^\w.-]+/g, '') + '-' + new Date().toISOString().slice(0, 10) + '.txt';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+      avisar('Conversa baixada.');
+    }, function (e) { avisar(textoErro(e)); }).then(function () { var b = $('#baixar-conv'); if (b) b.disabled = false; });
+  }
   function marcarResp(x) {
-    if (!C) return;
+    if (!C || C.ig) return;
     C.resp = x ? { id: x.id, texto: x.texto, eu: x.eu } : null;
     var barra = $('#cit-barra');
     if (barra) {
