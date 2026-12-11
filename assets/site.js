@@ -312,7 +312,7 @@
       q.opcoes.forEach(function (o, i) {
         h += '<button type="button" class="opcao" data-i="' + i + '">' + icone(o.icone) + '<span>' + o.t + '</span></button>';
       });
-      h += '</div></fieldset><p style="margin-top:20px;color:#C9D8D0;font-size:15px">Pergunta ' + (passo + 1) + ' de ' + perguntas.length + '</p>';
+      h += '</div></fieldset><p style="margin-top:20px;color:#B8B8BC;font-size:15px">Pergunta ' + (passo + 1) + ' de ' + perguntas.length + '</p>';
       caixa.innerHTML = h;
       caixa.querySelectorAll('.opcao').forEach(function (b) {
         b.addEventListener('click', function () {
