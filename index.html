@@ -15,7 +15,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A0A0B'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Arial,sans-serif' font-weight='700' font-size='34' fill='%235FD38D'%3EB%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="assets/fontes/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fontes/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=20261121a">
+<link rel="stylesheet" href="assets/style.css?v=20261211b">
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"Brazuka Web","url":"https://brazukaweb.com.br/","email":"contato.brazukaweb@gmail.com","telephone":"+55-21-99665-8904","areaServed":"BR","description":"Criação de sites, landing pages, lojas virtuais e sistemas sob medida, com atendimento 100% online.","sameAs":["https://www.instagram.com/brazuka.web/"]}
@@ -76,7 +76,7 @@
   <section class="hero" id="inicio">
     <div class="wrap hero-grid">
       <div class="hero-texto">
-        <h1>Seu negócio merece um site que vende.</h1>
+        <h1>Seu negócio merece um site que <span class="marca-texto">vende.</span></h1>
         <p class="sub">Criamos landing pages, sites, lojas virtuais e sistemas sob medida para pequenas empresas e profissionais. Do zero, com a cara do seu negócio.</p>
         <div class="acoes">
           <a class="btn btn-amarelo" href="https://wa.me/5521996658904?text=Ol%C3%A1%2C%20Brazuka%20Web!%20Quero%20um%20or%C3%A7amento%20de%20site." target="_blank" rel="noopener"><svg><use href="#i-zap"/></svg>Pedir orçamento no WhatsApp</a>
@@ -140,7 +140,9 @@
     </div>
   </section>
 
-  <section class="secao" id="servicos">
+  <div class="faixa" aria-hidden="true"><div class="faixa-trilho"><span>Landing page</span><span>Site institucional</span><span>Loja virtual</span><span>Sistema sob medida</span><span>Agendamento online</span><span>Pix e cartão</span><span>Pronto para o Google</span><span>Landing page</span><span>Site institucional</span><span>Loja virtual</span><span>Sistema sob medida</span><span>Agendamento online</span><span>Pix e cartão</span><span>Pronto para o Google</span></div></div>
+
+  <section class="secao claro" id="servicos">
     <div class="wrap">
       <div class="cabeca">
         <h2>O que a Brazuka Web faz por você</h2>
@@ -213,7 +215,7 @@
     </div>
   </section>
 
-  <section class="secao" id="como-funciona">
+  <section class="secao claro" id="como-funciona">
     <div class="wrap">
       <div class="cabeca">
         <h2>Do zero ao site no ar, sem dor de cabeça</h2>
@@ -274,7 +276,7 @@
     </div>
   </section>
 
-  <section class="secao" id="por-que">
+  <section class="secao claro" id="por-que">
     <div class="wrap">
       <div class="cabeca">
         <h2>Por que fazer seu site com a Brazuka Web</h2>
@@ -286,6 +288,27 @@
         <div class="dif"><svg aria-hidden="true"><use href="#i-chave"/></svg><div><h3>O site é seu</h3><p>Domínio e acessos ficam no seu nome. Você não fica preso à gente.</p></div></div>
         <div class="dif"><svg aria-hidden="true"><use href="#i-zap"/></svg><div><h3>Fala direto com quem faz</h3><p>Sem central de atendimento: você conversa com a pessoa que está criando o seu site.</p></div></div>
         <div class="dif"><svg aria-hidden="true"><use href="#i-suporte"/></svg><div><h3>Suporte depois da entrega</h3><p>Ficou alguma dúvida ou quer ajustar algo? A gente continua do seu lado.</p></div></div>
+      </div>
+      <div class="antes-depois">
+        <h3>Veja a diferença</h3>
+        <p>Arraste a barra e compare um negócio só com Instagram com um que também tem site.</p>
+        <div class="ad" id="ad">
+          <div class="ad-lado ad-so" aria-label="Só com Instagram">
+            <span class="ad-rotulo">Só Instagram</span>
+            <div class="ad-perfil"><i></i><b>@seunegocio</b></div>
+            <div class="ad-grade"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <p>Link na bio. Preço, horário e endereço viram pergunta repetida no direct.</p>
+          </div>
+          <div class="ad-lado ad-com" aria-label="Com site">
+            <span class="ad-rotulo">Com site</span>
+            <div class="ad-nav"><b>Seu Negócio</b><span>Serviços · Contato</span></div>
+            <strong>Tudo em um só lugar, 24 horas por dia</strong>
+            <ul><li>Serviços e fotos</li><li>Horário e endereço</li><li>Pedido ou agendamento</li></ul>
+            <em>Falar no WhatsApp</em>
+          </div>
+          <input type="range" min="0" max="100" value="50" aria-label="Arraste para comparar só Instagram e com site">
+          <div class="ad-barra" aria-hidden="true"><span></span></div>
+        </div>
       </div>
     </div>
   </section>
@@ -302,7 +325,7 @@
         </details>
         <details>
           <summary>Quanto tempo leva para ficar pronto?<span class="mais"><svg aria-hidden="true"><use href="#i-mais"/></svg></span></summary>
-          <p>O prazo é combinado na proposta e depende do tamanho do projeto e da rapidez com que você envia textos, fotos e aprovações. Você sabe a data de entrega antes de fechar.</p>
+          <p>O prazo é combinado na proposta e depende do tamanho do projeto e da rapidez com que você envia textos, fotos e aprovações. De forma geral, uma landing page leva cerca de 10 dias, um site institucional cerca de 3 semanas e uma loja virtual de 4 a 6 semanas, contados a partir do dia em que você manda o material. Você sabe a data de entrega antes de fechar.</p>
         </details>
         <details>
           <summary>Eu preciso ter domínio e hospedagem?<span class="mais"><svg aria-hidden="true"><use href="#i-mais"/></svg></span></summary>
@@ -324,7 +347,7 @@
     </div>
   </section>
 
-  <section class="secao" id="contato">
+  <section class="secao claro" id="contato">
     <div class="wrap contato">
       <div>
         <div class="cabeca">
@@ -387,6 +410,8 @@
 
 </main>
 
+
+
 <footer class="rodape">
   <div class="wrap">
     <div>
@@ -419,6 +444,6 @@
 
 <a class="zap" href="https://wa.me/5521996658904?text=Ol%C3%A1%2C%20Brazuka%20Web!%20Quero%20um%20or%C3%A7amento%20de%20site." target="_blank" rel="noopener" aria-label="Falar com a Brazuka Web no WhatsApp"><svg aria-hidden="true"><use href="#i-zap"/></svg></a>
 
-<script src="assets/site.js?v=20261121a"></script>
+<script src="assets/site.js?v=20261211b"></script>
 </body>
 </html>
